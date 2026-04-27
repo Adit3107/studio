@@ -1,3 +1,34 @@
 {
-  "placeholderImages": []
+  "placeholderImages": [
+    {
+      "id": "hero-sports",
+      "description": "Dynamic sports hero background",
+      "imageUrl": "https://picsum.photos/seed/hero/1200/600",
+      "imageHint": "sports stadium"
+    },
+    {
+      "id": "venue-turf",
+      "description": "Football turf arena",
+      "imageUrl": "https://picsum.photos/seed/turf/600/400",
+      "imageHint": "football turf"
+    },
+    {
+      "id": "venue-badminton",
+      "description": "Badminton court hub",
+      "imageUrl": "https://picsum.photos/seed/badminton/600/400",
+      "imageHint": "badminton court"
+    },
+    {
+      "id": "venue-swimming",
+      "description": "Swimming pool facility",
+      "imageUrl": "https://picsum.photos/seed/pool/600/400",
+      "imageHint": "swimming pool"
+    },
+    {
+      "id": "venue-cricket",
+      "description": "Cricket box turf",
+      "imageUrl": "https://picsum.photos/seed/cricket/600/400",
+      "imageHint": "cricket ground"
+    }
+  ]
 }

@@ -1,0 +1,57 @@
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id       String    @id @default(cuid())
+  name     String
+  email    String    @unique
+  bookings Booking[]
+}
+
+model Venue {
+  id        String    @id @default(cuid())
+  name      String
+  location  String
+  rating    Float
+  sports    Sport[]
+  bookings  Booking[]
+}
+
+model Sport {
+  id       String    @id @default(cuid())
+  name     String    // cricket, football, badminton, swimming
+  venue    Venue     @relation(fields: [venueId], references: [id])
+  venueId  String
+  prices   Price[]
+  bookings Booking[]
+}
+
+model Price {
+  id        String  @id @default(cuid())
+  sport     Sport   @relation(fields: [sportId], references: [id])
+  sportId   String
+  dayType   String  // weekday, weekend, holiday
+  timeType  String  // before6, after6
+  amount    Float
+}
+
+model Booking {
+  id        String   @id @default(cuid())
+  user      User     @relation(fields: [userId], references: [id])
+  userId    String
+  venue     Venue    @relation(fields: [venueId], references: [id])
+  venueId   String
+  sport     Sport    @relation(fields: [sportId], references: [id])
+  sportId   String
+  date      DateTime
+  startTime String
+  endTime   String
+  price     Float
+}
