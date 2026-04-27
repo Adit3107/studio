@@ -2,15 +2,36 @@
 
 import { useState, useEffect } from 'react';
 import { getBookings, Booking } from '@/lib/data-service';
+import { useAuth } from '@/lib/auth-store';
 import { Badge } from '@/components/ui/badge';
-import { Calendar, Clock, MapPin, Trophy, UserCircle } from 'lucide-react';
+import { Calendar, Clock, MapPin, Trophy, UserCircle, LogIn } from 'lucide-react';
+import { useRouter } from 'next/navigation';
+import { Button } from '@/components/ui/button';
+import Link from 'next/link';
 
 export default function ProfilePage() {
   const [bookings, setBookings] = useState<Booking[]>([]);
+  const { user, isLoading } = useAuth();
+  const router = useRouter();
 
   useEffect(() => {
+    if (!isLoading && !user) {
+      router.push('/login');
+      return;
+    }
     getBookings().then(setBookings);
-  }, []);
+  }, [user, isLoading, router]);
+
+  if (isLoading) {
+    return (
+      <div className="max-w-4xl mx-auto px-4 py-20 flex flex-col items-center justify-center space-y-4">
+        <div className="w-12 h-12 border-4 border-primary border-t-transparent rounded-full animate-spin"></div>
+        <p className="text-muted-foreground">Loading your profile...</p>
+      </div>
+    );
+  }
+
+  if (!user) return null;
 
   return (
     <div className="max-w-4xl mx-auto px-4 py-12 space-y-12">
@@ -19,8 +40,8 @@ export default function ProfilePage() {
           <UserCircle className="w-16 h-16" />
         </div>
         <div>
-          <h1 className="text-3xl font-black text-slate-900">John Doe</h1>
-          <p className="text-muted-foreground">Pune, Maharashtra • Member since 2024</p>
+          <h1 className="text-3xl font-black text-slate-900">{user.name}</h1>
+          <p className="text-muted-foreground">{user.email} • Pune, Maharashtra</p>
           <div className="flex gap-4 mt-2">
             <div className="text-center">
               <span className="block text-xl font-black text-primary">{bookings.length}</span>
@@ -31,7 +52,14 @@ export default function ProfilePage() {
       </div>
 
       <div className="space-y-6">
-        <h2 className="text-2xl font-black tracking-tight">My Bookings</h2>
+        <div className="flex items-center justify-between">
+          <h2 className="text-2xl font-black tracking-tight">My Bookings</h2>
+          {bookings.length > 0 && (
+            <Link href="/venues">
+              <Button variant="outline" size="sm" className="font-bold">Book More</Button>
+            </Link>
+          )}
+        </div>
         
         {bookings.length > 0 ? (
           <div className="grid gap-4">
@@ -74,6 +102,9 @@ export default function ProfilePage() {
             <Trophy className="w-16 h-16 text-slate-200 mx-auto" />
             <h3 className="text-xl font-bold">No bookings yet</h3>
             <p className="text-muted-foreground max-w-xs mx-auto">Get your first game on! Browse venues and book a slot today.</p>
+            <Link href="/venues">
+              <Button className="mt-4 font-bold">Browse Venues</Button>
+            </Link>
           </div>
         )}
       </div>
