@@ -4,12 +4,12 @@ import { useState, useEffect } from 'react';
 import { useParams } from 'next/navigation';
 import { getVenueById, Venue, Sport } from '@/lib/data-service';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
-import { Star, MapPin, History, Info, ChevronLeft } from 'lucide-react';
+import { Star, MapPin, History, Info, ChevronLeft, Zap } from 'lucide-react';
 import Link from 'next/link';
 import SlotSelector from '@/components/SlotSelector';
 import PricingTable from '@/components/PricingTable';
-import PricingExplanation from '@/components/PricingExplanation';
 import Cart from '@/components/Cart';
+import { Button } from '@/components/ui/button';
 
 export default function VenueDetailsPage() {
   const params = useParams();
@@ -32,7 +32,7 @@ export default function VenueDetailsPage() {
     </div>
   );
 
-  if (!venue) return <div>Venue not found.</div>;
+  if (!venue) return <div className="p-20 text-center text-muted-foreground">Venue not found.</div>;
 
   return (
     <div className="pb-32">
@@ -102,20 +102,13 @@ export default function VenueDetailsPage() {
                   <SlotSelector venueId={venue.id} venueName={venue.name} sport={sport} />
                 </section>
 
-                <section className="grid md:grid-cols-2 gap-8 pt-6">
-                  <div className="space-y-4">
+                <section className="pt-6">
+                  <div className="max-w-md space-y-4">
                     <h3 className="text-xl font-bold flex items-center gap-2">
                       <Info className="w-5 h-5 text-primary" />
                       Rate Card
                     </h3>
                     <PricingTable prices={sport.prices} />
-                  </div>
-                  <div className="space-y-4">
-                     <PricingExplanation 
-                      venueName={venue.name} 
-                      sportName={sport.name} 
-                      pricingRules={sport.prices} 
-                    />
                   </div>
                 </section>
               </TabsContent>
